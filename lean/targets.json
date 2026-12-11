@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-223906-8B62-FinitelyManyOddLengthsDividingFibonacciSquareSums",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "There are only finitely many odd positive integers $n>1$ satisfying\n\n$$n \\mid \\sum_{i=1}^{n} F_{3i-1}^{\\,2}.$$",
+          "title": "Finiteness conjecture for odd lengths dividing a Fibonacci square sum",
+          "value": "This conjecture asks whether only finitely many odd lengths greater than one give an integral arithmetic mean of Fibonacci squares, starting at the second Fibonacci index and advancing by three."
+        },
+        "zh": {
+          "statement": "满足下列整除关系的奇正整数 $n>1$ 只有有限多个。\n\n$$n \\mid \\sum_{i=1}^{n} F_{3i-1}^{\\,2}.$$",
+          "title": "斐波那契平方和的奇数整除长度有限性猜想",
+          "value": "本猜想所研究的斐波那契下标从二开始，每次增加三。它问在大于一的奇数长度中，使这些平方的算术平均值为整数的长度是否只有有限多个。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sagar Mandal",
+          "Mohan"
+        ],
+        "locator": "Introduction, page three, Conjecture One dot Nine, part one.",
+        "path": "README.md",
+        "prior_credit": "Sagar Mandal and Mohan posed this conjecture. Their Theorem One dot Eight excludes odd prime lengths. The paragraph introducing the conjecture reports a computer search over odd lengths strictly between one and sixty thousand.",
+        "revision": "c0bc638a09eb4a8aad44032fd833db541d82a6c9",
+        "sha256": "624ced7cec6ecf3c6a83560da0bb80e87a6570ec9aec0bdb3cc133f3c45b40cd"
+      },
+      "state": "preparing",
+      "target_digest": "689b3e71ce36626f18147aad89da854a7f2b28ff1ceda967e952e1fdeaa9e767"
+    }
+  }
 }
