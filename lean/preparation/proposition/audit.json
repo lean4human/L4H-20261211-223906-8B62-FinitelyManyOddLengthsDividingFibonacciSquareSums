@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both initial values match the source. The first sampled index is two because the summation begins at one.",
+      "clause": "fibonacci-sequence",
+      "conclusion": "The square in each Lean summand is the square of the corresponding Fibonacci number defined in the source.",
+      "definitions": "The zero and first Fibonacci values are zero and one. Each value two steps later is the sum of its two predecessors, as in Nat.fib.",
+      "dependencies": "The target imports Mathlib for Nat.fib, whose natural-index recurrence supplies the sequence used by the manuscript.",
+      "hypotheses": "The frozen assumption names this single fixed sequence. Its initial values and recurrence determine it for every index used in the target.",
+      "nonvacuity": "The stated initial conditions and forward recurrence define a natural number at every index needed by every admissible length.",
+      "quantifiers": "The recurrence in the opening of the paper holds at every nonnegative index. Mathlib defines Nat.fib on these indices.",
+      "scope_and_credit": "Page one of Mandal and Mohan gives the initial values and recurrence used for their first square-mean conjecture on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and one are excluded by the strict bound. Even lengths are excluded by Odd, and three is the first admissible length to test.",
+      "clause": "finiteness-of-odd-lengths",
+      "conclusion": "The set of lengths meeting the domain and divisibility conditions is finite, which is the affirmative finiteness assertion of the source.",
+      "definitions": "Odd is natural number parity. Set.Finite expresses the finiteness of the subset of lengths satisfying the displayed divisibility relation.",
+      "dependencies": "Mathlib provides natural numbers, oddness and finiteness of sets. The target applies those notions directly to the displayed predicate.",
+      "hypotheses": "The natural number domain and strict lower bound express the source restriction to positive lengths greater than one. Odd imposes the required parity.",
+      "nonvacuity": "The odd lengths starting at three form an unbounded domain. The conjecture allows the subset satisfying divisibility to be empty.",
+      "quantifiers": "Set.Finite applies to the whole set of qualifying lengths, with every odd natural number greater than one eligible for membership.",
+      "scope_and_credit": "The shared closing sentence of Mandal and Mohan’s Conjecture One dot Nine gives this finiteness quantifier to each numbered square-mean assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first and last included indices are one and the length itself. Natural subtraction in the Fibonacci index agrees with ordinary subtraction on this interval.",
+      "clause": "divisibility-of-square-sum",
+      "conclusion": "Divisibility of the sum by the length is equivalent to having a positive natural number as the arithmetic mean, as asked in part one.",
+      "definitions": "The summand at index i squares the Fibonacci number at three times i minus one. The length divides the entire sum.",
+      "dependencies": "Mathlib provides the inclusive finite interval, natural powers and divisibility. The correspondence uses positive integer division of the full sum by the length.",
+      "hypotheses": "The length is odd and greater than one. Within the sum the index is at least one, so the Fibonacci index is at least two and the sum is positive.",
+      "nonvacuity": "Every admissible length gives a nonempty sum whose first summand is the square of the second Fibonacci number. The mean always has a positive denominator.",
+      "quantifiers": "At each admissible length the sum runs over every integer index from one through that length, as expressed by the closed natural interval.",
+      "scope_and_credit": "Mandal and Mohan’s first item uses the Fibonacci index three times the summation index minus one. Their second item separately asks about the adjacent index.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4d93a49249720aaecd3f85442f3144f3629a513509109210201b077a6d9a10f8",
+  "repository": "lean4human/L4H-20261211-223906-8B62-FinitelyManyOddLengthsDividingFibonacciSquareSums",
+  "reviewer_operation": "site-review-1BG6xZvDGSuNtJNV2Sbj5oS4cnbStiXV5ku2uRUDK0A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page three lists two square means under Conjecture One dot Nine, followed by the restriction to only finitely many odd positive lengths greater than one. The frozen target covers the whole first item and its shared restriction. It uses the initial values and recurrence on page one and the positive natural number convention on page seven. Its closed interval includes both endpoints, and three times the summation index minus one starts at two. The positive length and positive square sum make membership of the mean in the positive natural numbers equivalent to divisibility of the sum by the length. The Lean set retains every eligible odd length and asserts finiteness. Theorem One dot Eight addresses the even lengths and excludes odd primes, while the computational evidence is restricted to the reported finite interval.",
+  "source_digest": "624ced7cec6ecf3c6a83560da0bb80e87a6570ec9aec0bdb3cc133f3c45b40cd",
+  "target_id": "proposition"
+}

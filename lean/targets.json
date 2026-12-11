@@ -24,6 +24,30 @@
           "value": "本猜想所研究的斐波那契下标从二开始，每次增加三。它问在大于一的奇数长度中，使这些平方的算术平均值为整数的长度是否只有有限多个。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower bound excludes zero and one. The least allowed length is three. The first Fibonacci index is two and the last is three times the length minus one.",
+        "correspondence": {
+          "conclusion": "The set of admissible lengths dividing the full square sum is finite. The divisibility condition is equivalent to the arithmetic mean being a positive integer.",
+          "correspondence": "The target uses Mathlib’s Fibonacci function and a closed finite interval for the sum. The sum is positive because its first term is one, so divisibility by the positive length is equivalent to the positive natural mean in the paper.",
+          "definitions": "The Fibonacci sequence has initial values zero and one and the standard additive recurrence at nonnegative indices. Each square uses the Fibonacci index three times the summation index minus one.",
+          "hypotheses": "A candidate length is an odd natural number strictly greater than one. The summation indices range from one through that length inclusive.",
+          "reviewer": "site-review-1BG6xZvDGSuNtJNV2Sbj5oS4cnbStiXV5ku2uRUDK0A",
+          "scope": "The target covers the first numbered item of Conjecture One dot Nine over the full unbounded odd domain. The adjacent Fibonacci index in the second numbered item has its own conjecture clause.",
+          "source_statement": "The first item of Conjecture One dot Nine on page three of the first version, read with its closing quantifier, asserts that the stated arithmetic mean of Fibonacci squares is a natural number for only finitely many odd positive lengths greater than one."
+        },
+        "dependencies": "The target imports Mathlib and uses its standard definitions of natural arithmetic, Fibonacci numbers, finite interval sums, oddness, divisibility and set finiteness.",
+        "domains": "The target ranges over natural lengths, sums on the inclusive natural interval, and takes natural Fibonacci values, their squares and natural divisibility.",
+        "evidence": {
+          "audit_sha256": "2ba094c81c18867ab02c5e72fe709b683661f5e9bcfd21d8612bcd7fb0a5c4ff",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4d93a49249720aaecd3f85442f3144f3629a513509109210201b077a6d9a10f8"
+        },
+        "nonvacuity": "The admissible odd length domain is infinite. Every length in that domain has a defined positive mean, and the asserted finite set may contain zero or more lengths.",
+        "preparer": "site-publication-c0bc638a09eb4a8aad44032fd833db541d82a6c9",
+        "reviewer": "site-review-1BG6xZvDGSuNtJNV2Sbj5oS4cnbStiXV5ku2uRUDK0A",
+        "source_sha256": "624ced7cec6ecf3c6a83560da0bb80e87a6570ec9aec0bdb3cc133f3c45b40cd",
+        "target_digest": "689b3e71ce36626f18147aad89da854a7f2b28ff1ceda967e952e1fdeaa9e767"
+      },
       "source": {
         "authors": [
           "Sagar Mandal",
@@ -35,7 +59,7 @@
         "revision": "c0bc638a09eb4a8aad44032fd833db541d82a6c9",
         "sha256": "624ced7cec6ecf3c6a83560da0bb80e87a6570ec9aec0bdb3cc133f3c45b40cd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "689b3e71ce36626f18147aad89da854a7f2b28ff1ceda967e952e1fdeaa9e767"
     }
   }

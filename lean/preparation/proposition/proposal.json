@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The Fibonacci sequence starts with $F_0=0$, $F_1=1$ and satisfies $F_{j+2}=F_{j+1}+F_j$ for every integer $j\\ge 0$.",
+      "id": "fibonacci-sequence",
+      "lean_fragment": "Finset.sum (Finset.Icc 1 n) (fun i => (Nat.fib (3 * i - 1)) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There are only finitely many odd positive integers $n>1$ satisfying",
+      "id": "finiteness-of-odd-lengths",
+      "lean_fragment": "Set.Finite {n : ℕ |\n    1 < n ∧ Odd n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$n \\mid \\sum_{i=1}^{n} F_{3i-1}^{\\,2}.$$",
+      "id": "divisibility-of-square-sum",
+      "lean_fragment": "n ∣ Finset.sum (Finset.Icc 1 n) (fun i => (Nat.fib (3 * i - 1)) ^ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c0bc638a09eb4a8aad44032fd833db541d82a6c9",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the first square-mean conjecture as finiteness of the odd lengths greater than one that divide the sum of the squares. The Fibonacci indices start at two and advance by three.",
+      "credit": "Sagar Mandal and Mohan proposed the first item of Conjecture One dot Nine on page three of the first version of Integral Means of Fibonacci Numbers. They also proved the odd prime exclusion in Theorem One dot Eight.",
+      "motivation": "Mandal and Mohan proved that the square mean along these Fibonacci indices is never integral at an odd prime length. They reported that their search found no qualifying odd length strictly between one and sixty thousand, which motivated the finiteness conjecture.",
+      "statement": "There are only finitely many odd positive integers $n>1$ satisfying\n\n$$n \\mid \\sum_{i=1}^{n} F_{3i-1}^{\\,2}.$$",
+      "title": "Finiteness conjecture for odd lengths dividing a Fibonacci square sum"
+    },
+    "zh": {
+      "contribution": "形式化目标刻画猜想第一项，断言大于一且能整除相应平方和的奇数长度只有有限多个。求和所用的斐波那契下标从二开始，每次增加三。",
+      "credit": "Sagar Mandal 和 Mohan 在《斐波那契数的整数均值》的第一版第三页提出猜想一点九的第一项，并在定理一点八中证明了奇素数长度均不符合条件。",
+      "motivation": "Sagar Mandal 和 Mohan 证明了奇素数长度下这列斐波那契数的平方算术平均值都不是整数。他们报告，在严格介于一与六万之间的奇数长度中，计算未发现符合条件的长度，由此提出有限性猜想。",
+      "statement": "满足下列整除关系的奇正整数 $n>1$ 只有有限多个。\n\n$$n \\mid \\sum_{i=1}^{n} F_{3i-1}^{\\,2}.$$",
+      "title": "斐波那契平方和的奇数整除长度有限性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-223906-8B62-FinitelyManyOddLengthsDividingFibonacciSquareSums",
+  "review_scope": {
+    "boundary_cases": "The lower bound excludes zero and one. The least allowed length is three. The first Fibonacci index is two and the last is three times the length minus one.",
+    "correspondence": {
+      "conclusion": "The set of admissible lengths dividing the full square sum is finite. The divisibility condition is equivalent to the arithmetic mean being a positive integer.",
+      "correspondence": "The target uses Mathlib’s Fibonacci function and a closed finite interval for the sum. The sum is positive because its first term is one, so divisibility by the positive length is equivalent to the positive natural mean in the paper.",
+      "definitions": "The Fibonacci sequence has initial values zero and one and the standard additive recurrence at nonnegative indices. Each square uses the Fibonacci index three times the summation index minus one.",
+      "hypotheses": "A candidate length is an odd natural number strictly greater than one. The summation indices range from one through that length inclusive.",
+      "reviewer": "site-review-1BG6xZvDGSuNtJNV2Sbj5oS4cnbStiXV5ku2uRUDK0A",
+      "scope": "The target covers the first numbered item of Conjecture One dot Nine over the full unbounded odd domain. The adjacent Fibonacci index in the second numbered item has its own conjecture clause.",
+      "source_statement": "The first item of Conjecture One dot Nine on page three of the first version, read with its closing quantifier, asserts that the stated arithmetic mean of Fibonacci squares is a natural number for only finitely many odd positive lengths greater than one."
+    },
+    "dependencies": "The target imports Mathlib and uses its standard definitions of natural arithmetic, Fibonacci numbers, finite interval sums, oddness, divisibility and set finiteness.",
+    "domains": "The target ranges over natural lengths, sums on the inclusive natural interval, and takes natural Fibonacci values, their squares and natural divisibility.",
+    "nonvacuity": "The admissible odd length domain is infinite. Every length in that domain has a defined positive mean, and the asserted finite set may contain zero or more lengths.",
+    "preparer": "site-publication-c0bc638a09eb4a8aad44032fd833db541d82a6c9",
+    "reviewer": "site-review-1BG6xZvDGSuNtJNV2Sbj5oS4cnbStiXV5ku2uRUDK0A",
+    "source_sha256": "624ced7cec6ecf3c6a83560da0bb80e87a6570ec9aec0bdb3cc133f3c45b40cd",
+    "target_digest": "689b3e71ce36626f18147aad89da854a7f2b28ff1ceda967e952e1fdeaa9e767"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sagar Mandal",
+      "Mohan"
+    ],
+    "locator": "Introduction, page three, Conjecture One dot Nine, part one.",
+    "path": "README.md",
+    "prior_credit": "Sagar Mandal and Mohan posed this conjecture. Their Theorem One dot Eight excludes odd prime lengths. The paragraph introducing the conjecture reports a computer search over odd lengths strictly between one and sixty thousand.",
+    "revision": "c0bc638a09eb4a8aad44032fd833db541d82a6c9",
+    "sha256": "624ced7cec6ecf3c6a83560da0bb80e87a6570ec9aec0bdb3cc133f3c45b40cd"
+  },
+  "source_digest": "624ced7cec6ecf3c6a83560da0bb80e87a6570ec9aec0bdb3cc133f3c45b40cd",
+  "sources": {
+    "README.md": {
+      "sha256": "624ced7cec6ecf3c6a83560da0bb80e87a6570ec9aec0bdb3cc133f3c45b40cd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  Set.Finite {n : ℕ |\n    1 < n ∧ Odd n ∧ n ∣ Finset.sum (Finset.Icc 1 n) (fun i => (Nat.fib (3 * i - 1)) ^ 2)}\n",
+    "state": "preparing",
+    "target_digest": "689b3e71ce36626f18147aad89da854a7f2b28ff1ceda967e952e1fdeaa9e767"
+  },
+  "target_id": "proposition"
+}
